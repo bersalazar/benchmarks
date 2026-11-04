@@ -1,4 +1,12 @@
 ---
+apiVersion: storage.k8s.io/v1
+kind: VolumeAttributesClass
+metadata:
+  name: gp3-300mibps
+driverName: ebs.csi.aws.com
+parameters:
+  throughput: "300" # In MiB/s. This increase is required by benchmarks.
+---
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
@@ -16,7 +24,8 @@ spec:
         name: data-volume-claim
       spec:
         accessModes: [ReadWriteOnce]
-        storageClassName: io2
+        storageClassName: gp3
+        volumeAttributesClassName: gp3-300mibps
         resources:
           requests:
             storage: 100Gi
